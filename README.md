@@ -1,9 +1,8 @@
+![CI](https://github.com/clira-dev/ai-erp-crm-integration/actions/workflows/ci.yml/badge.svg)
+
 # AI ERP/CRM Order Integration
 
-**A re-forwarded or corrected purchase order never corrupts your CRM:
-content-addressed idempotency replays true duplicates and surfaces real
-corrections as a `409 conflict` — 29 tests green offline, stdlib-only, no API
-key.**
+**Incoming purchase orders land as clean CRM records without duplicate posts or silent data corruption — 29 tests; content-addressed idempotency (no double-posting) + transport-level retries with backoff.**
 
 Incoming purchase orders arrive as messy email — different formats from every
 vendor, the same PO forwarded twice, the occasional corrected re-send. Someone
@@ -128,7 +127,9 @@ end-to-end pipeline statuses.
 
 ```
 ai-erp-crm-integration/
+├── .github/workflows/ci.yml    # GitHub Actions: pytest on push + PR
 ├── integration.py              # extraction + validation + CRM sync + retry/idempotency + CLI
+├── pyproject.toml              # package metadata + ruff config
 ├── requirements.txt            # stdlib-only runtime; anthropic optional, pytest for tests
 ├── sample_incoming_order.txt   # realistic B2B purchase order email
 ├── test_integration.py         # offline pytest suite (29 tests, real-logic assertions)

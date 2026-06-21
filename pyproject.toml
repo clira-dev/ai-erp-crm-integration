@@ -1,0 +1,12 @@
+[project]
+name = "ai-erp-crm-integration"
+version = "0.1.0"
+description = "AI-powered ERP/CRM order integration with content-addressed idempotency and transport-aware retries."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",
+    "pytest>=8.0",
+]
+
+[tool.ruff]
+line-length = 100
