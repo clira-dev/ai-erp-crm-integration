@@ -21,7 +21,7 @@ orders land as clean records automatically."*
 
 ---
 
-## Outcomes it guarantees
+## How it handles real-world events
 
 | Real-world event | What the pipeline does | Why it matters |
 | --- | --- | --- |
